@@ -1,25 +1,33 @@
 {
   "name": "backend",
   "version": "1.0.0",
+  "type": "module",
   "description": "",
   "main": "index.js",
   "scripts": {
+    "lint": "pnpm peers check && eslint .",
+    "lint:fix": "eslint . --fix",
+    "start": "NODE_OPTIONS='--dns-result-order=ipv4first' nodemon -L server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
+    "@imagekit/nodejs": "^7.15.0",
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
-    "dotenv": "^17.2.1",
+    "dotenv": "^18.0.1",
     "express": "^5.1.0",
-    "imagekit": "^6.0.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.17.1",
+    "mongoose": "^9.13.1",
     "multer": "^2.0.2",
-    "uuid": "^11.1.0"
+    "uuid": "^14.0.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.14.0",
+    "nodemon": "^3.1.14"
   }
 }

@@ -1,52 +1,80 @@
-import React from 'react';
-import '../../styles/auth-shared.css';
-import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import AuthLayout, { AccountSwitcher } from "../../components/AuthLayout";
+import {
+  AuthField,
+  FormError,
+  primaryButtonClassName,
+} from "../../components/FormField";
+import API_BASE_URL from "../../api";
 
 const FoodPartnerLogin = () => {
-
   const navigate = useNavigate();
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
-    const email = e.target.email.value;
+    const email = e.target.email.value.trim();
     const password = e.target.password.value;
 
-    const response = await axios.post("http://localhost:3000/api/auth/food-partner/login", {
-      email,
-      password
-    }, { withCredentials: true });
+    try {
+      const response = await axios.post(
+        `${API_BASE_URL}/api/auth/food-partner/login`,
+        {
+          email,
+          password,
+        },
+        { withCredentials: true },
+      );
 
-    console.log(response.data);
-
-    navigate("/create-food"); // Redirect to create food page after login
-
+      console.log(response.data);
+      navigate("/", { replace: true });
+    } catch (err) {
+      setError(err.response?.data?.message || "Invalid email or password.");
+    }
   };
 
   return (
-    <div className="auth-page-wrapper">
-      <div className="auth-card" role="region" aria-labelledby="partner-login-title">
-        <header>
-          <h1 id="partner-login-title" className="auth-title">Partner login</h1>
-          <p className="auth-subtitle">Access your dashboard and manage orders.</p>
-        </header>
-        <form className="auth-form" onSubmit={handleSubmit} noValidate>
-          <div className="field-group">
-            <label htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" placeholder="business@example.com" autoComplete="email" />
-          </div>
-          <div className="field-group">
-            <label htmlFor="password">Password</label>
-            <input id="password" name="password" type="password" placeholder="Password" autoComplete="current-password" />
-          </div>
-          <button className="auth-submit" type="submit">Sign In</button>
-        </form>
-        <div className="auth-alt-action">
-          New partner? <a href="/food-partner/register">Create an account</a>
-        </div>
-      </div>
-    </div>
+    <AuthLayout
+      title="Partner login"
+      subtitle="Access your dashboard and manage orders."
+      headingId="partner-login-title"
+      footer={
+        <>
+          New partner?{" "}
+          <Link className="font-semibold" to="/food-partner/register">Create an account</Link>
+        </>
+      }
+    >
+      <AccountSwitcher mode="login" />
+      <form className="grid gap-4" onSubmit={handleSubmit} noValidate>
+        <FormError>{error}</FormError>
+        <AuthField
+          id="email"
+          name="email"
+          label="Email"
+          type="email"
+          placeholder="business@example.com"
+          autoComplete="email"
+          required
+        />
+        <AuthField
+          id="password"
+          name="password"
+          label="Password"
+          type="password"
+          placeholder="Password"
+          autoComplete="current-password"
+          required
+        />
+        <button className={primaryButtonClassName} type="submit">
+          Sign In
+        </button>
+      </form>
+    </AuthLayout>
   );
 };
 

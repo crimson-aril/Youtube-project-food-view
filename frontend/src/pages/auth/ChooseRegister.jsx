@@ -1,28 +1,32 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import '../../styles/auth-shared.css';
+import { Link } from "react-router-dom";
+import AuthLayout from "../../components/AuthLayout";
+import { primaryButtonClassName } from "../../components/FormField";
 
 const ChooseRegister = () => {
   return (
-    <div className="auth-page-wrapper">
-      <div className="auth-card" role="region" aria-labelledby="choose-register-title">
-        <header>
-          <h1 id="choose-register-title" className="auth-title">Register</h1>
-          <p className="auth-subtitle">Pick how you want to join the platform.</p>
-        </header>
-        <div style={{display:'flex', flexDirection:'column', gap:'16px'}}>
-          <Link to="/user/register" className="auth-submit" style={{textDecoration:'none'}}>
-            Register as normal user
-          </Link>
-          <Link to="/food-partner/register" className="auth-submit" style={{textDecoration:'none', background:'var(--color-surface-alt)', color:'var(--color-text)', border:'1px solid var(--color-border)'}}>
-            Register as food partner
-          </Link>
-        </div>
-        <div className="auth-alt-action" style={{marginTop:'4px'}}>
-          Already have an account? <Link to="/user/login">Sign in</Link>
-        </div>
+    <AuthLayout
+      title="Register"
+      subtitle="Pick how you want to join the platform."
+      headingId="choose-register-title"
+      footer={
+        <>
+          Already have an account?{" "}
+          <Link className="font-semibold" to="/user/login">Sign in</Link>
+        </>
+      }
+    >
+      <div className="grid gap-4">
+        <Link className={`${primaryButtonClassName} no-underline`} to="/user/register">
+          Register as normal user
+        </Link>
+        <Link
+          className="inline-flex items-center justify-center rounded-control border border-line bg-panel-alt px-4 py-3 font-semibold text-ink no-underline transition-colors hover:bg-panel hover:text-ink focus-visible:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          to="/food-partner/register"
+        >
+          Register as food partner
+        </Link>
       </div>
-    </div>
+    </AuthLayout>
   );
 };
 

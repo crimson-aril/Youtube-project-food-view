@@ -1,44 +1,42 @@
-const express = require('express');
-const foodController = require("../controllers/food.controller")
-const authMiddleware = require("../middlewares/auth.middleware")
-const router = express.Router();
-const multer = require('multer');
+import express from "express";
+import multer from "multer";
 
+import * as foodController from "../controllers/food.controller.js";
+import * as authMiddleware from "../middlewares/auth.middleware.js";
+
+const router = express.Router();
 
 const upload = multer({
-    storage: multer.memoryStorage(),
-})
+  storage: multer.memoryStorage(),
+});
 
+/* POST /api/food/ [protected - food partners only] */
+router.post(
+  "/",
+  authMiddleware.authFoodPartnerMiddleware,
+  upload.single("mama"),
+  foodController.createFood,
+);
 
-/* POST /api/food/ [protected]*/
-router.post('/',
-    authMiddleware.authFoodPartnerMiddleware,
-    upload.single("mama"),
-    foodController.createFood)
+/* GET /api/food/ [protected - users & food partners] */
+router.get("/", authMiddleware.authAnyMiddleware, foodController.getFoodItems);
 
+router.post(
+  "/like",
+  authMiddleware.authAnyMiddleware,
+  foodController.likeFood,
+);
 
-/* GET /api/food/ [protected] */
-router.get("/",
-    authMiddleware.authUserMiddleware,
-    foodController.getFoodItems)
+router.post(
+  "/save",
+  authMiddleware.authAnyMiddleware,
+  foodController.saveFood,
+);
 
+router.get(
+  "/save",
+  authMiddleware.authAnyMiddleware,
+  foodController.getSaveFood,
+);
 
-router.post('/like',
-    authMiddleware.authUserMiddleware,
-    foodController.likeFood)
-
-
-router.post('/save',
-    authMiddleware.authUserMiddleware,
-    foodController.saveFood
-)
-
-
-router.get('/save',
-    authMiddleware.authUserMiddleware,
-    foodController.getSaveFood
-)
-
-
-
-module.exports = router
+export default router;

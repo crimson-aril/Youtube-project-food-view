@@ -1,0 +1,16 @@
+# MongoDB (Local)
+DB_CONNECT=mongodb://127.0.0.1:27017/interview-ai-yt-db
+PORT=3000
+FRONTEND_URL=http://localhost:5173
+
+# include this if pushed to MongoDB Atlas
+MONGODB_USERNAME=
+MONGODB_PASSWORD=
+
+# JWT Authentication (used by auth.middleware.js & user.service.js)
+JWT_SECRET=your_super_secret_jwt_key_here
+
+#IMAGEKIT
+IMAGEKIT_PUBLIC_KEY=
+IMAGEKIT_PRIVATE_KEY=
+IMAGEKIT_URL_ENDPOINT=

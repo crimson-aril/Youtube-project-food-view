@@ -1,20 +1,20 @@
-const ImageKit = require("imagekit");
+import ImageKit, { toFile } from "@imagekit/nodejs";
 
 const imagekit = new ImageKit({
-    publicKey: process.env.IMAGEKIT_PUBLIC_KEY,
-    privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
-    urlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT
+  privateKey: process.env.IMAGEKIT_PRIVATE_KEY, // Automatically read from .env if omitted
 });
 
-async function uploadFile(file, fileName) {
-    const result = await imagekit.upload({
-        file: file, // required
-        fileName: fileName, // required
-    })
+export async function uploadFile(file, fileName) {
+  // Convert Buffer/Uint8Array to a file object if needed (streams & File objects work directly)
+  const uploadableFile =
+    Buffer.isBuffer(file) || file instanceof Uint8Array
+      ? await toFile(file, fileName)
+      : file;
 
-    return result; // Return the URL of the uploaded file
-}
+  const result = await imagekit.files.upload({
+    file: uploadableFile, // Accepts a ReadStream, File, Fetch Response, or toFile() output
+    fileName: fileName,
+  });
 
-module.exports = {
-    uploadFile
+  return result;
 }

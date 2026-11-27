@@ -1,12 +1,47 @@
-# React + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend is a React single-page application built with Vite. It provides
+the food video feed, account screens, saved videos, and food partner pages.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Node.js 22 or later
+- pnpm 12.21.0
+- A running backend API
 
-## Expanding the ESLint configuration
+## Install and run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+From this directory, install dependencies:
+
+```sh
+pnpm install --frozen-lockfile
+```
+
+Start the Vite development server:
+
+```sh
+pnpm dev
+```
+
+With the base path above, open
+`http://localhost:5173/Youtube-project-food-view/`.
+Set `VITE_BASE_PATH=/` if you want to serve the app from the root path.
+
+## Production build
+
+Create a production bundle and serve it locally with Vite Preview:
+
+```sh
+pnpm build
+pnpm preview
+```
+
+The Docker Compose setup builds the frontend and serves it with Nginx. See the
+[project Docker guide](../DOCKER.md) for setup and environment configuration.
+
+## License and attribution
+
+This fork's modifications are licensed under the GNU General Public License
+version 3. I do not claim authorship or ownership of the upstream code or
+included media assets. See the [project license](../LICENSE) and the
+[project README](../README.md) for attribution details.

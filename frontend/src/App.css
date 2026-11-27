@@ -1,11 +1,27 @@
-* {
-  margin: 0%;
-  padding: 0%;
-  box-sizing: border-box;
+/* src/App.css */
+@import "tailwindcss" source(none);
+@source "./";
+
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-panel: var(--color-surface);
+  --color-panel-alt: var(--color-surface-alt);
+  --color-ink: var(--color-text);
+  --color-muted-ink: var(--color-text-secondary);
+  --color-line: var(--color-border);
+  --color-brand: var(--color-accent);
+  --color-brand-hover: var(--color-accent-hover);
+  --color-alert: var(--color-danger);
+  --radius-control: var(--radius-sm);
+  --radius-card: var(--radius-md);
+  --shadow-soft: var(--shadow-sm);
+  --shadow-card: var(--shadow-md);
 }
 
 html,
-body {
-  height: 100%;
+body,
+#root {
+  min-height: 100dvh;
   width: 100%;
+  overflow-x: hidden;
 }
